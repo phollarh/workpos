@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Text</title>
+    <style>
+        body, .table {
+            font-family: 'Lucida Console', monospace;
+        }
+        .table {
+            width: 100%;
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 2px;
+            text-align: left;
+        }
+        .table th {
+            font-weight: bold;
+        }
+        .receipt-header{
+            font-size: 18px;
+            line-height: 1.2;
+        }
+        .receipt-item {
+            font-size: 18px;
+            padding: 0; 
+            margin: 0;
+        
+        }
+    </style>
+</head>
+<body>
+<div class="container changeFont" style="margin: 0; padding: 0; width: 100%;">
+    <div class="text-center">
+        <div class="card bg-primary text-white" style="width: 30rem;">
+                                            <div class="card-body "> 
+                                            <br><br>
+                                            <table class="table text-white mb-4">
+                                                <thead>
+                                                  <tr>
+                                                     <center> <h5>{{Receipt.paymentT.amount}} </h5> </center>
+                                                  </tr>
+                                                </thead>
+                                                
+                                                <tbody class="table-group-divider col-8">
+                                                  <tr>
+                                                    
+                                                    <td ><p> Issued by: &nbsp;{{ attending_staff.outlet_staff.name }}</small></p> 
+                                                        <p> Sale Receipt:&nbsp; #0{{ Receipt.id }}</p>
+                                                        <p> Date : <small class="muted-text">{{Receipt.date}}</small></p><br>
+                                                        {% for Receipt in Receipt.products.all %}
+                                                       <p><h6 >{{Receipt.product.product_name}}</h6></p> 
+
+                                                        <small class="muted-text"> {{Receipt.Quantity}} X {{Receipt.product.selling_price}} </small>
+                                                        {% endfor %}
+                                                    </td>
+
+                                                       <td>
+                                                        <br><br><br><br><br><br><br>
+                                                            {% for Receipt in Receipt.products.all %}
+                                                            <h6>{{Receipt.price}}</h6><br><br>
+                                                            {% endfor %}
+                                                        </td>
+                                                  </tr>
+                                                            
+                                                  <tr>
+                                                    <td > <strong>Sub total</strong> <br> Tax <br>Charge <br>  </td>
+                                                    <td>  <h6>{{Receipt.paymentT.amount}}</h6> </td>
+                                                  </tr> 
+
+                                                  <tr>
+                                                    <td>
+                                                      <strong>Total</strong><br>
+                                                    </td>
+                                                    <td><h6>{{Receipt.paymentT.amount}}</h6> </td>
+                                                  </tr>
+                                                  <tr>
+                                                    <td>
+                                                      <small class="muted-text">{% if Receipt.paymentT.payment_option %}{{Receipt.paymentT.payment_option}}
+                                                      {% endif %}</small><br>
+                                                    </td>
+                                                    <td> 
+                                                        <small class="muted-text"> {{Receipt.paymentT.amount}} </small>
+                                                    </td>
+                                                  </tr>
+                                                </tbody>
+                                                
+                                            </table>
+    </div>
+</div>
+</body>
+</html>
