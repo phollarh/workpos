@@ -229,5 +229,16 @@ class PaymentForm(forms.ModelForm):
 class OutletStaffSignInForm(forms.Form):
 
     Unique_id=forms.CharField(required=True,widget=forms.TextInput(attrs={'class':'form-control'}))
-    
+from .models import Notification   
+class addNotificationForm(forms.ModelForm):
 
+    class Meta:
+        model = Notification  # Ensure this references your correct model
+        exclude = ('created_at',)
+
+        widgets = {
+            "notification": forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Enter new notifications here...'}),
+        }
+        labels = {
+            'notification': '',
+        }

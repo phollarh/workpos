@@ -15,3 +15,9 @@
 .g-col-6 {
     grid-column: span 6;
 }
+
+li.notification-icon{
+    color: #fff !important;
+    list-style-type: none;
+    margin-right: 10px !important;
+}

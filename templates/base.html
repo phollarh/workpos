@@ -17,6 +17,7 @@
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <link rel="stylesheet" type="text/css" href="{% static 'css/demo.css' %}">
+        <link rel="stylesheet" type="text/css" href="/static/css/custom.css">
         <link rel="stylesheet" type="text/css" href="{% static 'css/intlTelInput.css' %}">
         
        
@@ -36,15 +37,16 @@
                     <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
                 </div>
             </form>
-
-            <small class="muted-text text-white">Hello, {{user.first_name}}</small>
+            
+            <small class="muted-text text-white">Hello, {{user.first_name}}</small> &nbsp;
+            
             <!-- Navbar-->
             <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-item" href="{% url 'view_profile' user.pk %}">My Profile</a></li>
-                        <li><a class="dropdown-item" href="{% url 'settings_page' %}">Settings</a></li>
+                        <li><a class="dropdown-item " href="{% url 'view_profile' user.pk %}">My Profile</a></li>
+                        <li><a class="dropdown-item " href="{% url 'settings_page' %}">Settings</a></li>
                         <li><a class="dropdown-item" href="#!">Activity Log</a></li>
                         <li><hr class="dropdown-divider" /></li>
                         {% if user.is_authenticated %}
@@ -56,6 +58,7 @@
                     </ul>
                 </li>
             </ul>
+            <li class="notification-icon"><i class="bi bi-bell-fill"></i></li>&nbsp;
         </nav>
         <div id="layoutSidenav">
             <div id="layoutSidenav_nav">
@@ -79,8 +82,9 @@
                             </a>
                             <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
-                                    <a class="nav-link" href="{% url 'product_lists' %}">Products</a>
-                                    <a class="nav-link" href="{% url 'create_category' user.id %}">Categories</a>
+                                   
+                                    <a class="nav-link " href="{% url 'product_lists' %}">Products</a>
+                                    <a class="nav-link " href="{% url 'create_category' user.id %}">Categories</a>
                                      <a class="nav-link" href="{% url 'create_measure' user.id %}">Measurements</a>
 
                                 </nav>
@@ -99,13 +103,13 @@
 
                                     <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
                                         <nav class="sb-sidenav-menu-nested nav">
-                                            <a class="nav-link" href="{% url 'salesrc'  %}">Past Receipt</a>
+                                            <a class="nav-link " href="{% url 'salesrc'  %}">Past Receipt</a>
                                             
-                                            <a class="nav-link" href="{% url 'product_sale'  %}">Sales by Product</a>
+                                            <a class="nav-link " href="{% url 'product_sale'  %}">Sales by Product</a>
 
                                     
                                             
-                                            <a class="nav-link" href="password.html">Forgot Password</a>
+                                            
                                         </nav>
                                     </div>
                                     <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
@@ -115,7 +119,7 @@
                                     <div class="collapse" id="pagesCollapseError" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
                                         <nav class="sb-sidenav-menu-nested nav">
                                             
-                                            <a class="nav-link" href="{% url 'payoptions' %}">Payment Option</a>
+                                            <a class="nav-link protected-link" href="{% url 'payoptions' %}">Payment Option</a>
                                             <a class="nav-link" href="">500 Page</a>
                                         </nav>
                                     </div>
@@ -138,6 +142,29 @@
                     </div>
                 </nav>
             </div>
+
+<div class="modal fade" id="passwordModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="passwordModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content ">
+      <div class="modal-header">
+        <center><h6 class="modal-title fs-5 text-dark text-center " id="staticBackdropLabel">Enter Admin Password</h6></center>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+                    <input type="password" id="passwordInput" class="form-control" placeholder="Password">
+                    <p id="pw_info" class="text-danger mt-2" style="display: none;"></p>
+                    <input type="hidden" id="targetUrl">
+                </div>
+      <div class="modal-footer">
+        <button type="button" id="submitPassword" class="btn btn-primary">Submit</button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+           
 
             <div id="layoutSidenav_content">
 
@@ -169,6 +196,60 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(e){
+                let targetUrl = ""
+                $(".protected-link").on('click' ,function(e){
+                    e.preventDefault();
+                    const targetUrl = $(this).attr('href');
+                    $('#targetUrl').val(targetUrl);
+                    $('#passwordModal').modal('show');
+                });
+
+                $("#submitPassword").on('click', function(){
+                    const password_pw= $("#passwordInput").val();
+                    const url = $('#targetUrl').val();
+
+                    $.ajax({
+                        url: '{% url 'verify_password' %}',
+                        method : 'POST',
+                        data: {
+                            password : password_pw,
+                            action: 'post',
+                            csrfmiddlewaretoken: '{{csrf_token }}',
+                        },
+                        success : function(json){
+
+                            window.location.href = url;
+
+                        },
+                        error : function(xhr, err, errmsg){
+                            let errorMessageDiv = document.getElementById('pw_info');
+                            let response = JSON.parse(xhr.responseText);
+                            errorMessageDiv.style.display = "block";
+                            errorMessageDiv.textContent = response.error;
+                        }
+                    });
+                })
+            })
+
+        </script>
+        <script>
+            const websocketProtocol = window.protocol === "https" ? "wss" : "ws";
+            const wsEndpoint = `${websocketProtocol}://${window.location.host}/ws/notifications/`;
+            const socket = new WebSocket(wsEndpoint);
+            
+            socket.addEventListener('message', (e)=>{
+                messageData = JSON.parse(e.data);
+                console.log(e.data)
+            })
+            socket.onopen = (e)=>{
+                console.log('Websocket connection opened')
+            }
+            socket.onclose = (e) =>{
+                console.log('Websocket connection closed !')
+            }
+        </script>
 
         
 
